@@ -1,8 +1,16 @@
 {
-	"name": "taskflow-api",
-	"main": "src/index.js",
-	"compatibility_date": "2026-11-12",
-	"observability": {
-		"enabled": true
-	}
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "taskflow-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-12",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "taskflow-db",
+      "database_id": "cb3c4221-fb38-4501-ba9d-ca5728828955"
+    }
+  ]
 }
