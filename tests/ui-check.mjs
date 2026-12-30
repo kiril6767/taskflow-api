@@ -50,6 +50,8 @@ const browser = await chromium.launch({
   slowMo: 250,
 });
 
+const clients = [];
+
 async function openClient(name) {
   const context = await browser.newContext({
     viewport: { width: 1000, height: 720 },
@@ -58,6 +60,9 @@ async function openClient(name) {
   });
   const page = await context.newPage();
   const log = [];
+
+  page.setDefaultTimeout(60_000);
+  clients.push({ name, page, log });
 
   page.on('response', (response) => {
     const { pathname } = new URL(response.url());
@@ -328,6 +333,13 @@ try {
 } catch (error) {
   report.push({ ok: false, name: 'Сценарій зупинено', fact: error.message });
   console.log(`\nСЦЕНАРІЙ ЗУПИНЕНО: ${error.message}`);
+
+  // Останні відповіді API та повідомлення на екрані пояснюють причину.
+  for (const { name, page, log } of clients) {
+    const alerts = await page.locator('[role=alert]').allInnerTexts().catch(() => []);
+    console.log(`Клієнт ${name}: ${JSON.stringify(log.slice(-4))} ${alerts.join(' ')}`);
+    await page.screenshot({ path: join(shots, `error-${name}.png`) }).catch(() => {});
+  }
 } finally {
   await browser.close();
 }
