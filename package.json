@@ -3,11 +3,16 @@
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
-		"deploy": "wrangler deploy",
+		"build": "npm --prefix ../my-app run build",
+		"local": "wrangler dev --port 8787",
 		"dev": "wrangler dev",
-		"start": "wrangler dev"
+		"start": "wrangler dev",
+		"test": "node tests/security-check.mjs && node tests/status-check.mjs",
+		"test:ui": "node tests/ui-check.mjs",
+		"deploy": "wrangler deploy"
 	},
 	"devDependencies": {
+		"playwright-core": "^1.63.0",
 		"wrangler": "^4"
 	}
 }
