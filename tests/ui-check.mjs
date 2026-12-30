@@ -78,7 +78,7 @@ async function openClient(name) {
   const column = (status, card = title) =>
     page.locator(`[data-column="${status}"] article`, { hasText: card });
   const queue = (count) =>
-    page.getByText(new RegExp(`У черзі: ${count}$`)).waitFor();
+    page.getByText(new RegExp(`У черзі: ${count}(?!\\d)`)).waitFor();
 
   async function sign(mode, email) {
     if (mode === 'register') await page.getByText('Реєстрація', { exact: true }).last().click();
